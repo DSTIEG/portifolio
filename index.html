@@ -184,6 +184,44 @@
       margin-top: 40px;
     }
 
+    /* ===== Animação de aparecer ao rolar ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Efeito de digitação no título ===== */
+    #digitando::after {
+      content: '|';
+      margin-left: 2px;
+      color: var(--accent);
+      animation: piscar 0.9s steps(1) infinite;
+    }
+    @keyframes piscar { 50% { opacity: 0; } }
+
+    /* ===== Brilho que acompanha o mouse nos cards ===== */
+    .card { position: relative; overflow: hidden; }
+    .card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* Respeita quem prefere menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #digitando::after { animation: none; }
+    }
+
     /* ===== Responsivo (celular) ===== */
     @media (max-width: 640px) {
       nav ul { gap: 12px; }
@@ -208,7 +246,7 @@
 
   <!-- ===== INÍCIO ===== -->
   <section id="inicio">
-    <p class="tag">Olá, eu sou</p>
+    <p class="tag"><span id="digitando"></span></p>
     <h1>Daniel Stieg <span>Radaelle</span></h1>
     <p>Estudante de Análise e Desenvolvimento de Sistemas, em busca de estágio em análise de dados, back-end e banco de dados.</p>
     <div class="botoes">
@@ -353,6 +391,40 @@
         link: 'https://github.com/DSTIEG'
       }
     };
+
+    // ===== Efeito de digitação no título =====
+    const frases = ['Olá, eu sou', 'Estudante de ADS', 'Dados · Back-end · Banco de dados'];
+    const alvo = document.getElementById('digitando');
+    let f = 0, c = 0, apagando = false;
+
+    function digitar() {
+      const frase = frases[f];
+      alvo.textContent = frase.substring(0, c);
+      if (!apagando && c < frase.length) { c++; setTimeout(digitar, 80); }
+      else if (!apagando) { apagando = true; setTimeout(digitar, 1600); }
+      else if (c > 0) { c--; setTimeout(digitar, 40); }
+      else { apagando = false; f = (f + 1) % frases.length; setTimeout(digitar, 400); }
+    }
+    digitar();
+
+    // ===== Animação de aparecer ao rolar =====
+    document.querySelectorAll('section:not(#inicio) h2, .grupo, .item, .card, #sobre p, #contato p, #contato .botoes')
+      .forEach(el => el.classList.add('reveal'));
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visivel'); observador.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
+
+    // ===== Brilho que segue o mouse nos cards =====
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
 
     const fundo = document.getElementById('modalFundo');
     const titulo = document.getElementById('modalTitulo');
