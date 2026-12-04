@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daniel Stieg Radaelle - Estudante de ADS buscando estágio em dados, back-end e banco de dados.">
+  <title>Daniel Stieg Radaelle | Portfólio</title>
+  <style>
+    /* ===== Variáveis de cor (dark mode) ===== */
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #121826;
+      --bg-card-hover: #182033;
+      --text: #e6eaf2;
+      --text-muted: #94a0b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: #1f2937;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== Navbar fixa ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo { font-weight: 700; color: var(--accent); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { color: var(--text-muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* ===== Seções ===== */
+    section { padding: 100px 6% 40px; max-width: 1100px; margin: 0 auto; }
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+    h2::after {
+      content: '';
+      display: block;
+      width: 50px; height: 3px;
+      margin-top: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+    }
+
+    /* ===== Hero ===== */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #inicio .tag { color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    #inicio h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; }
+    #inicio h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #inicio p { color: var(--text-muted); max-width: 620px; margin-top: 18px; font-size: 1.1rem; }
+    .botoes { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      transition: 0.2s;
+    }
+    .btn.primario { background: var(--accent); color: #06121c; }
+    .btn.primario:hover { background: #7dd3fc; text-decoration: none; }
+    .btn.secundario { color: var(--accent); }
+    .btn.secundario:hover { background: rgba(56, 189, 248, 0.1); text-decoration: none; }
+
+    /* ===== Habilidades ===== */
+    .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .grupo {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .grupo h3 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #0f1624;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Experiência / Formação ===== */
+    .item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .item h3 { font-size: 1.1rem; }
+    .item .meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+
+    /* ===== Portfólio (cards) ===== */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 14px; }
+    .card .ver { color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+
+    /* ===== Modal ===== */
+    .modal-fundo {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-fundo.aberto { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+    }
+    .modal h3 { font-size: 1.4rem; margin-bottom: 10px; }
+    .modal p { color: var(--text-muted); margin-bottom: 14px; }
+    .modal .fechar {
+      position: absolute; top: 12px; right: 16px;
+      background: none; border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ===== Contato / rodapé ===== */
+    #contato p { color: var(--text-muted); margin-bottom: 16px; }
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    /* ===== Responsivo (celular) ===== */
+    @media (max-width: 640px) {
+      nav ul { gap: 12px; }
+      nav ul a { font-size: 0.8rem; }
+      section { padding-top: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <span class="logo">DSR</span>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== INÍCIO ===== -->
+  <section id="inicio">
+    <p class="tag">Olá, eu sou</p>
+    <h1>Daniel Stieg <span>Radaelle</span></h1>
+    <p>Estudante de Análise e Desenvolvimento de Sistemas, em busca de estágio em análise de dados, back-end e banco de dados.</p>
+    <div class="botoes">
+      <a class="btn primario" href="#portfolio">Ver projetos</a>
+      <a class="btn secundario" href="https://github.com/DSTIEG" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section id="sobre">
+    <h2>Sobre mim</h2>
+    <p style="color: var(--text-muted); max-width: 720px;">
+      Tenho 19 anos e cursei Tecnólogo em Análise e Desenvolvimento de Sistemas na FAESA, com conclusão prevista para 2027. Atuei por 1 ano e 3 meses no setor administrativo da ASES, o que me deu organização, responsabilidade e vivência com rotinas de trabalho. Hoje estou em transição para a área de tecnologia, com foco em bancos de dados, back-end e análise de dados, e meu objetivo é evoluir como programador de júnior até sênior.
+    </p>
+  </section>
+
+  <!-- ===== HABILIDADES ===== -->
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="grupos">
+      <div class="grupo">
+        <h3>Linguagens</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Java</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="grupo">
+        <h3>Bancos de dados</h3>
+        <div class="chips">
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Modelagem de dados</span>
+        </div>
+      </div>
+      <div class="grupo">
+        <h3>Ferramentas</h3>
+        <div class="chips">
+          <span class="chip">Git e GitHub</span>
+          <span class="chip">Eclipse</span>
+          <span class="chip">Engenharia de Prompts</span>
+        </div>
+      </div>
+      <div class="grupo">
+        <h3>Idiomas</h3>
+        <div class="chips">
+          <span class="chip">Português (nativo)</span>
+          <span class="chip">Inglês (intermediário)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMAÇÃO E EXPERIÊNCIA ===== -->
+  <section id="formacao">
+    <h2>Formação e experiência</h2>
+    <div class="item">
+      <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+      <p class="meta">FAESA · Conclusão prevista: 2027</p>
+      <p>Formação com foco em programação, banco de dados e projetos orientados a objetos.</p>
+    </div>
+    <div class="item">
+      <h3>Setor administrativo</h3>
+      <p class="meta">ASES · 1 ano e 3 meses</p>
+      <p>Rotinas administrativas, organização de documentos e atendimento, desenvolvendo responsabilidade e comunicação.</p>
+    </div>
+  </section>
+
+  <!-- ===== PORTFÓLIO ===== -->
+  <section id="portfolio">
+    <h2>Portfólio</h2>
+    <div class="cards">
+
+      <div class="card" data-projeto="estoque">
+        <h3>Sistema de Controle de Estoque</h3>
+        <p>Sistema em Java para controle de estoque de um pequeno comércio.</p>
+        <span class="ver">Ver detalhes →</span>
+      </div>
+
+      <div class="card" data-projeto="oficina">
+        <h3>Oficina Mecânica</h3>
+        <p>Projeto de Integração do 3º período, desenvolvido em Java.</p>
+        <span class="ver">Ver detalhes →</span>
+      </div>
+
+      <div class="card" data-projeto="locadora">
+        <h3>Locadora de Carros</h3>
+        <p>Gestão de clientes, carros e locações em Python com MySQL e MongoDB.</p>
+        <span class="ver">Ver detalhes →</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Estou disponível para oportunidades de estágio. Vamos conversar!</p>
+    <div class="botoes">
+      <a class="btn primario" href="https://github.com/DSTIEG" target="_blank" rel="noopener">github.com/DSTIEG</a>
+      <!-- Troque pelo seu LinkedIn e e-mail: -->
+      <a class="btn secundario" href="https://www.linkedin.com/in/daniel-stieg-radaelle-32b2a4353" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn secundario" href="mailto:yokastieg@gmail.com">E-mail</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Daniel Stieg Radaelle</footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-fundo" id="modalFundo">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="fechar" id="modalFechar" aria-label="Fechar">×</button>
+      <h3 id="modalTitulo"></h3>
+      <p id="modalTexto"></p>
+      <div class="chips" id="modalTecnologias"></div>
+      <p style="margin-top: 16px;"><a id="modalLink" href="#" target="_blank" rel="noopener">Ver no GitHub →</a></p>
+    </div>
+  </div>
+
+  <script>
+    // ===== Dados dos projetos (edite aqui para mudar os textos) =====
+    const projetos = {
+      estoque: {
+        titulo: 'Sistema de Controle de Estoque',
+        texto: 'Sistema desenvolvido em Java para controlar entrada e saída de produtos de um pequeno comércio, com cadastro e consulta de itens.',
+        tecnologias: ['Java', 'Eclipse', 'POO'],
+        link: 'https://github.com/DSTIEG'
+      },
+      oficina: {
+        titulo: 'Oficina Mecânica',
+        texto: 'Projeto de Integração do 3º período, desenvolvido em Java, para gerenciar as operações de uma oficina mecânica.',
+        tecnologias: ['Java', 'POO'],
+        link: 'https://github.com/DSTIEG/MECANICA'
+      },
+      locadora: {
+        titulo: 'Locadora de Carros',
+        texto: 'Sistema para gerenciar clientes, carros e locações. Possui versão com MySQL e versão em linha de comando com Python e MongoDB.',
+        tecnologias: ['Python', 'MySQL', 'MongoDB', 'PyMongo'],
+        link: 'https://github.com/DSTIEG'
+      }
+    };
+
+    const fundo = document.getElementById('modalFundo');
+    const titulo = document.getElementById('modalTitulo');
+    const texto = document.getElementById('modalTexto');
+    const techs = document.getElementById('modalTecnologias');
+    const link = document.getElementById('modalLink');
+
+    // Abre o modal com os dados do projeto clicado
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const p = projetos[card.dataset.projeto];
+        titulo.textContent = p.titulo;
+        texto.textContent = p.texto;
+        link.href = p.link;
+        techs.innerHTML = '';
+        p.tecnologias.forEach(t => {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = t;
+          techs.appendChild(span);
+        });
+        fundo.classList.add('aberto');
+      });
+    });
+
+    // Fecha o modal (botão, clique fora ou tecla Esc)
+    function fechar() { fundo.classList.remove('aberto'); }
+    document.getElementById('modalFechar').addEventListener('click', fechar);
+    fundo.addEventListener('click', e => { if (e.target === fundo) fechar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+  </script>
+</body>
+</html>
